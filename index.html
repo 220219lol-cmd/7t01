@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Robot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+      background: #020612;
+      color: #fff;
+    }
+
+    .verify-wrap {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 30px 32px;
+      border-radius: 20px;
+      background: radial-gradient(circle at top, #151b2e 0%, #050816 60%, #020612 100%);
+      box-shadow: 0 20px 40px rgba(0,0,0,.6);
+      text-align: center;
+    }
+
+    .verify-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: .5px;
+    }
+
+    .verify-question {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .verify-question span.op {
+      color: #ff4e4e;
+      margin: 0 6px;
+    }
+
+    .verify-input {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      padding: 0 20px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .verify-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #ff4e4e;
+      color: #fff;
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+      box-shadow: 0 10px 20px rgba(255,78,78,.4);
+    }
+
+    .verify-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(255,78,78,.55);
+      opacity: .95;
+    }
+
+    .verify-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 18px;
+      color: #ff8181;
+    }
+  </style>
+</head>
+<body>
+
+<div class="verify-wrap">
+  <div class="verify-title">Verify Robot</div>
+
+  <div class="verify-question" id="question"></div>
+
+  <form id="verify-form">
+    <input
+      type="number"
+      id="answer"
+      class="verify-input"
+      placeholder="Please enter result"
+      autocomplete="off"
+      required
+    >
+    <button type="submit" class="verify-btn">Submit</button>
+  </form>
+
+  <div class="verify-msg" id="msg"></div>
+</div>
+
+<script>
+  const TARGET_URL = "https://www.7tusdt.com/?cid=9669330";
+  const MODE = "random";
+
+
+  let a, b, correctAnswer;
+
+  function generateQuestion() {
+    if (MODE === "fixed") {
+      a = 2;
+      b = 4;
+    } else {
+      a = Math.floor(Math.random() * 9) + 1;
+      b = Math.floor(Math.random() * 9) + 1;
+    }
+    correctAnswer = a + b;
+    document.getElementById("question").innerHTML =
+      a + ' <span class="op">+</span> ' + b + ' <span class="op">= ?</span>';
+  }
+
+
+  generateQuestion();
+
+  document.getElementById("verify-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const input = document.getElementById("answer");
+    const msg   = document.getElementById("msg");
+    const value = parseInt(input.value, 10);
+
+    if (value === correctAnswer) {
+      msg.style.color = "#6cff9d";
+      msg.textContent = "Verification success, redirecting...";
+      window.location.href = TARGET_URL;
+    } else {
+      msg.style.color = "#ff8181";
+      msg.textContent = "Wrong answer, please try again!";
+      input.value = "";
+      input.focus();
+      generateQuestion();
+    }
+  });
+</script>
+
+</body>
+</html>
